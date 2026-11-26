@@ -1,84 +1,100 @@
-<h1>Listado de Clientes</h1>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h1 class="h3 mb-0">Listado de Clientes</h1>
+    <a class="btn btn-success" href="<?= ROPA_BASE ?>/clientes/crear">Crear cliente</a>
+</div>
 
-<table border="1">
-    <tr>
-        <th>ID Cliente</th>
-        <th>Nombre</th>
-        <th>Apellido</th>
-        <th>Documento</th>
-        <th>Teléfono</th>
-        <th>Correo</th>
-        <th>Ciudad</th>
-        <th>Acciones</th>
-    </tr>
+<div class="card shadow-sm mb-4">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">ID Cliente</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Apellido</th>
+                    <th scope="col">Documento</th>
+                    <th scope="col">Teléfono</th>
+                    <th scope="col">Correo</th>
+                    <th scope="col">Ciudad</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
 
-    
-<?php foreach ($clientes as $clienteItem): ?>
-    <tr>
-        <td><?= $clienteItem['idCliente'] ?></td>
-        <td><?= $clienteItem['nombre'] ?></td>
-        <td><?= $clienteItem['apellido'] ?></td>
-        <td><?= $clienteItem['documento'] ?></td>
-        <td><?= $clienteItem['telefono'] ?></td>
-        <td><?= $clienteItem['correo'] ?></td>
-        <td>
-            <?php if ($clienteItem['ciudad_nombre']): ?>
-                <?= $clienteItem['ciudad_nombre'] ?>
-            <?php else: ?>
-                Sin ciudad
-            <?php endif; ?>
-        </td>
-        <td>
-            <a href="/clientes/editar?id=<?= $clienteItem['idCliente'] ?>">
-                Editar
-            </a>
+            <?php foreach ($clientes as $clienteItem): ?>
+                <tr>
+                    <td><?= htmlspecialchars((string) ($clienteItem['idCliente'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($clienteItem['nombre'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($clienteItem['apellido'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($clienteItem['documento'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($clienteItem['telefono'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($clienteItem['correo'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td>
+                        <?php if ($clienteItem['ciudad_nombre']): ?>
+                            <?= htmlspecialchars((string) ($clienteItem['ciudad_nombre'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+                        <?php else: ?>
+                            Sin ciudad
+                        <?php endif; ?>
+                    </td>
+                    <td>
+                        <a class="btn btn-outline-primary btn-sm" href="<?= ROPA_BASE ?>/clientes/editar?id=<?= htmlspecialchars((string) ($clienteItem['idCliente'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                            Editar
+                        </a>
 
-            <a href="/clientes/eliminar?id=<?= $clienteItem['idCliente'] ?>"
-               onclick="return confirm('¿Estás seguro de eliminar este cliente?')">
-                Eliminar
-            </a>
-        </td>
-    </tr>
-<?php endforeach; ?>
-</table>
+                        <a class="btn btn-outline-danger btn-sm" href="<?= ROPA_BASE ?>/clientes/eliminar?id=<?= htmlspecialchars((string) ($clienteItem['idCliente'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                           onclick="return confirm('¿Estás seguro de eliminar este cliente?')">
+                            Eliminar
+                        </a>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
 
 
-<h1>Detalle del cliente</h1>
+<h2 class="h5 mt-4 mb-3">Detalle del cliente</h2>
 
 <?php if ($cliente): ?>
 
-<table border="1">
-    <tr>
-        <th>ID Cliente</th>
-        <th>Nombre</th>
-        <th>Apellido</th>
-        <th>Documento</th>
-        <th>Teléfono</th>
-        <th>Correo</th>
-        <th>Ciudad</th>
-    </tr>
+<div class="card shadow-sm mb-4">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">ID Cliente</th>
+                    <th scope="col">Nombre</th>
+                    <th scope="col">Apellido</th>
+                    <th scope="col">Documento</th>
+                    <th scope="col">Teléfono</th>
+                    <th scope="col">Correo</th>
+                    <th scope="col">Ciudad</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><?= htmlspecialchars((string) ($cliente['idCliente'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($cliente['nombre'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($cliente['apellido'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($cliente['documento'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($cliente['telefono'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($cliente['correo'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td>
+                        <?php if ($cliente['ciudad_nombre']): ?>
+                            <?= htmlspecialchars((string) ($cliente['ciudad_nombre'] ?? ''), ENT_QUOTES, 'UTF-8') ?>
+                        <?php else: ?>
+                            Sin ciudad
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 
-    <tr>
-        <td><?= $cliente['idCliente'] ?></td>
-        <td><?= $cliente['nombre'] ?></td>
-        <td><?= $cliente['apellido'] ?></td>
-        <td><?= $cliente['documento'] ?></td>
-        <td><?= $cliente['telefono'] ?></td>
-        <td><?= $cliente['correo'] ?></td>
-        <td>
-            <?php if ($cliente['ciudad_nombre']): ?>
-                <?= $cliente['ciudad_nombre'] ?>
-            <?php else: ?>
-                Sin ciudad
-            <?php endif; ?>
-        </td>
-    </tr>
-</table>
-
-<hr style="border: 2px solid black;">
 
 <?php else: ?>
 
-<p>Cliente no encontrado.</p>
+<p class="alert alert-secondary">Cliente no encontrado.</p>
 
 <?php endif; ?>

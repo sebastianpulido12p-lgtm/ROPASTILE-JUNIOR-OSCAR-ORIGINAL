@@ -1,33 +1,25 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Crear Venta</title>
-</head>
-<body>
+<h1 class="h3 mb-3">Crear Venta</h1>
 
-<h1>Crear Venta</h1>
+<form class="card card-body shadow-sm" action="<?= ROPA_BASE ?>/ventas/crear" method="POST">
 
-<form action="" method="POST">
+    <div class="mb-3">
+        <label for="fecha" class="form-label">Fecha:</label>
+        <input class="form-control" id="fecha" type="datetime-local" name="fecha" required>
+    </div>
 
-    <label>Fecha:</label>
-    <input type="datetime-local" name="fecha" required>
+    <div class="mb-3">
+        <label for="cliente" class="form-label">Cliente:</label>
+        <input class="form-control" id="cliente" type="text" name="cliente" required>
+    </div>
 
-    <br><br>
+    <div class="mb-3">
+        <label for="tipoPago" class="form-label">Tipo de Pago:</label>
+        <input class="form-control" id="tipoPago" type="text" name="tipoPago" required>
+    </div>
 
-    <label>Cliente:</label>
-    <input type="text" name="cliente" required>
-
-    <br><br>
-
-    <label>Tipo de Pago:</label>
-    <input type="text" name="tipoPago" required>
-
-    <br><br>
-
-    <button type="submit">Guardar Venta</button>
+    <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-success">Guardar Venta</button>
+        <a class="btn btn-outline-secondary" href="<?= ROPA_BASE ?>/ventas">Volver al listado</a>
+    </div>
 
 </form>
-
-</body>
-</html>

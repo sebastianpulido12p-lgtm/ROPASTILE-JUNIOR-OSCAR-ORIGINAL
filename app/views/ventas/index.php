@@ -1,59 +1,74 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+    <h1 class="h3 mb-0">Listado de Ventas</h1>
+    <a class="btn btn-success" href="<?= ROPA_BASE ?>/ventas/crear">Crear venta</a>
+</div>
 
-<h1>Listado de Ventas</h1>
+<div class="card shadow-sm mb-4">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">ID Venta</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Tipo de Pago</th>
+                    <th scope="col">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($ventas as $ventaItem): ?>
+                    <tr>
+                        <td><?= htmlspecialchars((string) ($ventaItem['idVenta'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars((string) ($ventaItem['fecha'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars((string) ($ventaItem['cliente_nombre'] ?? ''), ENT_QUOTES, 'UTF-8') ?> <?= htmlspecialchars((string) ($ventaItem['cliente_apellido'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td><?= htmlspecialchars((string) ($ventaItem['tipo_pago'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                        <td>
+                            <a class="btn btn-outline-primary btn-sm" href="<?= ROPA_BASE ?>/ventas/editar?id=<?= htmlspecialchars((string) ($ventaItem['idVenta'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                                Editar
+                            </a>
 
-<table border="1">
-    <tr>
-        <th>ID Venta</th>
-        <th>Fecha</th>
-        <th>Cliente</th>
-        <th>Tipo de Pago</th>
-        <th>Acciones</th>
-    </tr>
+                            <form class="d-inline" action="<?= ROPA_BASE ?>/ventas/eliminar" method="POST">
+                                <input type="hidden" name="id" value="<?= htmlspecialchars((string) ($ventaItem['idVenta'] ?? ''), ENT_QUOTES, 'UTF-8') ?>">
+                                <button type="submit" class="btn btn-outline-danger btn-sm">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
 
-    <?php foreach ($ventas as $ventaItem): ?>
-        <tr>
-            <td><?= $ventaItem['idVenta'] ?></td>
-            <td><?= $ventaItem['fecha'] ?></td>
-            <td><?= $ventaItem['cliente_nombre'] ?> <?= $ventaItem['cliente_apellido'] ?></td>
-            <td><?= $ventaItem['tipo_pago'] ?></td>
-            <td>
-                <a href="/ventas/editar?id=<?= $ventaItem['idVenta'] ?>">
-                    Editar
-                </a>
-
-                <form action="/ventas/eliminar" method="POST">
-                    <input type="hidden" name="id" value="<?= $ventaItem['idVenta'] ?>">
-                    <button type="submit">Eliminar</button>
-                </form>
-            </td>
-        </tr>
-    <?php endforeach; ?>
-</table>
-
-<h1>Detalle de la venta</h1>
+<h2 class="h5 mt-4 mb-3">Detalle de la venta</h2>
 
 <?php if ($venta): ?>
 
-<table border="1">
-    <tr>
-        <th>ID Venta</th>
-        <th>Fecha</th>
-        <th>Cliente</th>
-        <th>Tipo de Pago</th>
-    </tr>
+<div class="card shadow-sm mb-4">
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">ID Venta</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Tipo de Pago</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><?= htmlspecialchars((string) ($venta['idVenta'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($venta['fecha'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($venta['cliente_nombre'] ?? ''), ENT_QUOTES, 'UTF-8') ?> <?= htmlspecialchars((string) ($venta['cliente_apellido'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                    <td><?= htmlspecialchars((string) ($venta['tipo_pago'] ?? ''), ENT_QUOTES, 'UTF-8') ?></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 
-    <tr>
-        <td><?= $venta['idVenta'] ?></td>
-        <td><?= $venta['fecha'] ?></td>
-        <td><?= $venta['cliente_nombre'] ?> <?= $venta['cliente_apellido'] ?></td>
-        <td><?= $venta['tipo_pago'] ?></td>
-    </tr>
-</table>
-
-<hr style="border: 2px solid black;">
 
 <?php else: ?>
 
-<p>Venta no encontrada.</p>
+<p class="alert alert-secondary">Venta no encontrada.</p>
 
 <?php endif; ?>

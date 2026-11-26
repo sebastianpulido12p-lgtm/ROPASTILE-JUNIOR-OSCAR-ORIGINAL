@@ -4,7 +4,10 @@ $rutas = [
 
     "GET" => [
 
-        "/" => ["ProductoController", "index"],
+        "/" => ["TiendaController", "inicio"],
+        "/comprar" => ["TiendaController", "comprar"],
+        "/ingresar" => ["TiendaController", "ingresar"],
+        "/registro" => ["TiendaController", "registro"],
 
         // PRODUCTOS
         "/productos" => ["ProductoController", "index"],
@@ -37,6 +40,9 @@ $rutas = [
     ],
 
     "POST" => [
+        "/ingresar" => ["TiendaController", "ingresar"],
+        "/registro" => ["TiendaController", "registro"],
+        "/salir" => ["TiendaController", "salir"],
 
         // PRODUCTOS
         "/productos/crear" => ["ProductoController", "guardar"],

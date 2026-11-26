@@ -1,28 +1,20 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <title>Crear Compra</title>
-</head>
-<body>
+<h1 class="h3 mb-3">Crear Compra</h1>
 
-<h1>Crear Compra</h1>
+<form class="card card-body shadow-sm" action="<?= ROPA_BASE ?>/compras/crear" method="POST">
 
-<form action="" method="POST">
+    <div class="mb-3">
+        <label for="fecha" class="form-label">Fecha:</label>
+        <input class="form-control" id="fecha" type="datetime-local" name="fecha" required>
+    </div>
 
-    <label>Fecha:</label>
-    <input type="datetime-local" name="fecha" required>
+    <div class="mb-3">
+        <label for="proveedor" class="form-label">Proveedor:</label>
+        <input class="form-control" id="proveedor" type="text" name="proveedor" required>
+    </div>
 
-    <br><br>
-
-    <label>Proveedor:</label>
-    <input type="text" name="proveedor" required>
-
-    <br><br>
-
-    <button type="submit">Guardar Compra</button>
+    <div class="d-flex flex-wrap gap-2">
+        <button type="submit" class="btn btn-success">Guardar Compra</button>
+        <a class="btn btn-outline-secondary" href="<?= ROPA_BASE ?>/compras">Volver al listado</a>
+    </div>
 
 </form>
-
-</body>
-</html>
