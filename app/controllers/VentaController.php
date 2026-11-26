@@ -90,4 +90,15 @@ class VentaController
             echo "Error al eliminar la venta.";
         }
     }
+
+    public function listarJson()
+    {
+        header('Content-Type: application/json; charset=utf-8');
+
+        $modelo = new Venta();
+        $datos = $modelo->getAll();
+
+        echo json_encode($datos);
+        exit;
+    }
 }

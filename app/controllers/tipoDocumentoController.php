@@ -12,4 +12,15 @@ class TipoDocumentoController
 
         $tipoDocumento = $tipoDocumentoModel->getById(1);
     }
+
+    public function listarJson()
+    {
+        header('Content-Type: application/json; charset=utf-8');
+
+        $modelo = new TipoDocumento();
+        $datos = $modelo->getAll();
+
+        echo json_encode($datos);
+        exit;
+    }
 }

@@ -102,4 +102,14 @@ public function eliminar()
     $this->index();
 }
 
+    public function listarJson()
+    {
+        header('Content-Type: application/json; charset=utf-8');
+
+        $modelo = new Proveedor();
+        $datos = $modelo->getAll();
+
+        echo json_encode($datos);
+        exit;
+    }
 }
