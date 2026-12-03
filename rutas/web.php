@@ -1,10 +1,30 @@
 <?php
 
+require_once __DIR__ . "/../app/controllers/MarcaController.php";
+require_once __DIR__ . "/../app/controllers/TipoProductoController.php";
+require_once __DIR__ . "/../app/controllers/tipoPagoController.php";
+require_once __DIR__ . "/../app/controllers/tipoDocumentoController.php";
+require_once __DIR__ . "/../app/controllers/descripVentaController.php";
+require_once __DIR__ . "/../app/controllers/descripCompraController.php";
+
 $rutas = [
 
     "GET" => [
 
-        "/" => ["TiendaController", "inicio"],
+        // LISTADOS JSON
+        "/api/productos" => ["ProductoController", "listarJson"],
+        "/api/clientes" => ["ClienteController", "listarJson"],
+        "/api/proveedores" => ["ProveedorController", "listarJson"],
+        "/api/ventas" => ["VentaController", "listarJson"],
+        "/api/compras" => ["CompraController", "listarJson"],
+        "/api/marcas" => ["MarcaController", "listarJson"],
+        "/api/tipos-producto" => ["TipoProductoController", "listarJson"],
+        "/api/tipos-pago" => ["TipoPagoController", "listarJson"],
+        "/api/tipos-documento" => ["TipoDocumentoController", "listarJson"],
+        "/api/detalles-venta" => ["DescripVentaController", "listarJson"],
+        "/api/detalles-compra" => ["DescripCompraController", "listarJson"],
+
+        "/" => ["HomeController", "index"],
         "/comprar" => ["TiendaController", "comprar"],
         "/ingresar" => ["TiendaController", "ingresar"],
         "/registro" => ["TiendaController", "registro"],

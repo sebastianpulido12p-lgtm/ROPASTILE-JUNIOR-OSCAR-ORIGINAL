@@ -82,4 +82,15 @@ public function eliminar()
         echo "Error al eliminar la compra.";
     }
 }
+
+    public function listarJson()
+    {
+        header('Content-Type: application/json; charset=utf-8');
+
+        $modelo = new Compra();
+        $datos = $modelo->getAll();
+
+        echo json_encode($datos);
+        exit;
+    }
 }

@@ -4,12 +4,6 @@ require_once __DIR__ . '/../models/CuentaTienda.php';
 
 class TiendaController
 {
-    public function inicio()
-    {
-        $productos = (new Producto())->getAll();
-        require __DIR__ . '/../views/tienda/inicio.php';
-    }
-
     public function comprar()
     {
         $id = $this->productoId();

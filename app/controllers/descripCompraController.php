@@ -14,4 +14,15 @@ class DescripCompraController
 
         require_once __DIR__ . "/../views/descripCompra/index.php";
     }
+
+    public function listarJson()
+    {
+        header('Content-Type: application/json; charset=utf-8');
+
+        $modelo = new DescripCompra();
+        $datos = $modelo->getAll();
+
+        echo json_encode($datos);
+        exit;
+    }
 }

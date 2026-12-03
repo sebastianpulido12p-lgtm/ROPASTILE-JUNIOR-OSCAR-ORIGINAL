@@ -170,3 +170,6 @@ $portadas = [
         <?php endif; ?>
     </section>
 </div>
+
+<?php require __DIR__ . '/tienda/pintas.php'; ?>
+<?php require __DIR__ . '/tienda/pie.php'; ?>
