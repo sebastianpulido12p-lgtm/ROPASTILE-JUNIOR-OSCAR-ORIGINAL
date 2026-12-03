@@ -1,5 +1,11 @@
 <?php
 
+require_once __DIR__ . "/../app/controllers/TiendaController.php";
+require_once __DIR__ . "/../app/controllers/ProductoController.php";
+require_once __DIR__ . "/../app/controllers/ClienteController.php";
+require_once __DIR__ . "/../app/controllers/ProveedorController.php";
+require_once __DIR__ . "/../app/controllers/VentaController.php";
+require_once __DIR__ . "/../app/controllers/CompraController.php";
 require_once __DIR__ . "/../app/controllers/MarcaController.php";
 require_once __DIR__ . "/../app/controllers/TipoProductoController.php";
 require_once __DIR__ . "/../app/controllers/tipoPagoController.php";
@@ -10,6 +16,12 @@ require_once __DIR__ . "/../app/controllers/descripCompraController.php";
 $rutas = [
 
     "GET" => [
+
+        // TIENDA
+        "/" => ["TiendaController", "inicio"],
+        "/comprar" => ["TiendaController", "comprar"],
+        "/ingresar" => ["TiendaController", "ingresar"],
+        "/registro" => ["TiendaController", "registro"],
 
         // LISTADOS JSON
         "/api/productos" => ["ProductoController", "listarJson"],
@@ -23,11 +35,6 @@ $rutas = [
         "/api/tipos-documento" => ["TipoDocumentoController", "listarJson"],
         "/api/detalles-venta" => ["DescripVentaController", "listarJson"],
         "/api/detalles-compra" => ["DescripCompraController", "listarJson"],
-
-        "/" => ["HomeController", "index"],
-        "/comprar" => ["TiendaController", "comprar"],
-        "/ingresar" => ["TiendaController", "ingresar"],
-        "/registro" => ["TiendaController", "registro"],
 
         // PRODUCTOS
         "/productos" => ["ProductoController", "index"],
@@ -60,6 +67,8 @@ $rutas = [
     ],
 
     "POST" => [
+
+        // TIENDA
         "/ingresar" => ["TiendaController", "ingresar"],
         "/registro" => ["TiendaController", "registro"],
         "/salir" => ["TiendaController", "salir"],
@@ -67,14 +76,17 @@ $rutas = [
         // PRODUCTOS
         "/productos/crear" => ["ProductoController", "guardar"],
         "/productos/actualizar" => ["ProductoController", "actualizar"],
+        "/productos/eliminar" => ["ProductoController", "eliminar"],
 
         // CLIENTES
         "/clientes/crear" => ["ClienteController", "guardar"],
         "/clientes/actualizar" => ["ClienteController", "actualizar"],
+        "/clientes/eliminar" => ["ClienteController", "eliminar"],
 
         // PROVEEDORES
         "/proveedores/crear" => ["ProveedorController", "guardar"],
         "/proveedores/actualizar" => ["ProveedorController", "actualizar"],
+        "/proveedores/eliminar" => ["ProveedorController", "eliminar"],
 
         // VENTAS
         "/ventas/crear" => ["VentaController", "guardar"],
@@ -91,5 +103,3 @@ $rutas = [
 ];
 
 return $rutas;
-
-?>
